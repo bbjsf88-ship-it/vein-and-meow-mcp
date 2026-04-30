@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: vein-and-meow-mcp
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: REPO_OWNER
+        value: bbjsf88-ship-it
+      - key: REPO_NAME
+        value: vein-and-meow
